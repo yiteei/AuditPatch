@@ -127,6 +127,10 @@ static int my_vasprintf(char **strp, const char *fmt, va_list ap) {
 }
 
 void onModuleLoaded(void *self_handle, const struct ZygiskNextAPI *api) {
+    if (api == nullptr) {
+        LOGE("Zygisk Next passed a null API table");
+        return;
+    }
     memcpy(&api_table, api, sizeof(ZygiskNextAPI));
 
     void* base = nullptr;
@@ -148,6 +152,6 @@ void onModuleLoaded(void *self_handle, const struct ZygiskNextAPI *api) {
 
 __attribute__((visibility("default"), unused))
 struct ZygiskNextModule zn_module = {
-        .target_api_version = ZYGISK_NEXT_API_VERSION_1,
+        .target_api_version = ZYGISK_NEXT_API_VERSION,
         .onModuleLoaded = onModuleLoaded,
 };
